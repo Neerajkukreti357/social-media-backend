@@ -4,7 +4,7 @@ const app = express();
 const PORT = 8000;
 
 // middleware
-// app.use(express.json());
+app.use(express.json());
 
 const logger = (req,res,next) => {
     console.log(`${req.method} ${req.url}`)
