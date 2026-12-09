@@ -4,14 +4,21 @@ const app = express();
 const PORT = 8000;
 
 // middleware
-app.use(express.json());
+// app.use(express.json());
 
 const logger = (req,res,next) => {
     console.log(`${req.method} ${req.url}`)
     next();
 }
 
+const timeLogger = (req,res,next) => {
+    console.log(`Time of this request is. : ${new Date().toDateString()}`)
+    next()
+}
+
 app.use(logger);
+app.use(timeLogger)
+
 
 //api routes
 
@@ -26,6 +33,10 @@ app.get("/api/health", (req, res) => {
 app.post("/api/echo", (req, res) => {
   res.status(200).json({ success: true, youSent: req.body });
 });
+
+app.get("/api/about",(req,res) => {
+    res.send({app:"Social App",version:"1.0.0"})
+})
 
 //server configuration
 
